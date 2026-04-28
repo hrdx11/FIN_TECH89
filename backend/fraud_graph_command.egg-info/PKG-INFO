@@ -1,0 +1,25 @@
+Metadata-Version: 2.4
+Name: fraud-graph-command
+Version: 0.1.0
+Summary: Real-time graph-based fraud detection boilerplate for a FinTech hackathon.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: aiokafka>=0.10.0
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: gqlalchemy>=1.6.0
+Requires-Dist: langchain>=0.3.0
+Requires-Dist: langchain-anthropic>=0.3.0
+Requires-Dist: langchain-memgraph>=0.1.0
+Requires-Dist: langchain-openai>=0.3.0
+Requires-Dist: langgraph>=0.2.0
+Requires-Dist: pydantic-settings>=2.5.0
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: torch>=2.4.0
+Requires-Dist: torch-geometric>=2.5.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+
+# Backend
+
+Python services for streaming, Memgraph orchestration, GraphSAGE scoring, LangGraph investigation, and the FastAPI dashboard API.

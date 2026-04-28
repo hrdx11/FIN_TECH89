@@ -1,0 +1,4 @@
+[console_scripts]
+fraud-api = app.api.main:run
+fraud-producer = app.streaming.producer:main
+memgraph-bootstrap = app.memgraph.bootstrap:main
