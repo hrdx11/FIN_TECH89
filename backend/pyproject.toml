@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraud-graph-command"
+version = "0.1.0"
+description = "Real-time graph-based fraud detection boilerplate for a FinTech hackathon."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "aiokafka>=0.10.0",
+  "fastapi>=0.115.0",
+  "gqlalchemy>=1.6.0",
+  "langchain>=0.3.0",
+  "langchain-anthropic>=0.3.0",
+  "langchain-memgraph>=0.1.0",
+  "langchain-openai>=0.3.0",
+  "langgraph>=0.2.0",
+  "pydantic-settings>=2.5.0",
+  "python-dotenv>=1.0.1",
+  "torch>=2.4.0",
+  "torch-geometric>=2.5.0",
+  "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+fraud-api = "app.api.main:run"
+fraud-producer = "app.streaming.producer:main"
+memgraph-bootstrap = "app.memgraph.bootstrap:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

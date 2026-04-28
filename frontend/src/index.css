@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-accent: #00FF66;
+  --color-surface: #111111;
+  --color-bg: #050505;
+  --color-border: rgba(255,255,255,0.1);
+  --color-danger: #ff4d4f;
+  --color-amber: #ffbe55;
+}
+
+:root {
+  background-color: var(--color-bg);
+  color: white;
+}
+
+* {
+  border-radius: 4px !important;
+}
+
+.massive-title {
+  font-size: clamp(60px, 12vw, 140px);
+  line-height: 0.85;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: white;
+}
+
+.label-micro {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.4);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Risk badge pulse animation */
+@keyframes risk-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4); }
+  50% { box-shadow: 0 0 12px 4px rgba(255, 77, 79, 0.2); }
+}
+
+.risk-pulse {
+  animation: risk-pulse 2s ease-in-out infinite;
+}
